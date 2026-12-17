@@ -4,15 +4,27 @@ A self-built Security Operations Center (SOC) lab documenting how attacks are si
 
 > All activity was performed inside my own isolated lab environment. No external systems were targeted.
 
-## Lab Architecture
+# Lab Architecture
 
-| Component | Role |
-|---|---|
-| Windows 10/11 Host / VM | Victim endpoint with Sysmon, Windows Security logs, Mini-SIEM v5.0 |
-| Kali Linux VM / Local simulator | Attacker / testing (Nmap, Hydra, SQLi payloads, local Python lab app) |
-| Mini-SIEM v5.0 | PowerShell detection engine, email alerts, HTML dashboard |
-| WebLog Threat Analyzer v1.0 | Python analyzer for Apache/Nginx access logs |
-| Local vulnerable web app | Deliberately vulnerable target for SQLi/XSS/traversal testing |
+```text
++---------------------------+          +---------------------------+
+|      Kali Linux VM        |          |     Windows Endpoint      |
+|  (Attacker / Testing)     |          |  (Victim / Telemetry)     |
+|                           |  Lab LAN |                           |
+|  - Nmap                   |--------->|  - Sysmon (ID 1, 3)       |
+|  - Hydra                  |          |  - Security Log (4625)    |
+|  - SQLi payloads / curl   |          |  - Mini-SIEM v5.0         |
+|                           |          |  - SOC_Alerts.txt         |
++---------------------------+          |  - index.html dashboard   |
+                                       +---------------------------+
+                                                    |
+                                                    | Web access logs
+                                                    v
+                                       +---------------------------+
+                                       | WebLog Threat Analyzer    |
+                                       | (Python CLI + report.html)|
+                                       +---------------------------+
+```
 
 ## Detection Coverage (MITRE ATT&CK)
 
