@@ -39,4 +39,4 @@ Simulate real web application attacks against a local vulnerable target, capture
 
 2. Related Project
 
-WebLog Threat Analyzer
+[WebLog Threat Analyzer](https://github.com/Abdellahaa2/WebLog-Threat-Analyzer)
