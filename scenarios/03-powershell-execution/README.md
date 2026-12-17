@@ -1,36 +1,15 @@
-\# Scenario 03 - Suspicious PowerShell Execution
+## Evidence
 
+**1. SOC ALERT [HIGH] Popup**
 
+<img width="407" height="168" alt="Capture d&#39;écran 2026-12-17 151259" src="https://github.com/user-attachments/assets/0066c91e-248a-4f42-abdb-f4387b03a847" />
 
-\- MITRE ATT\&CK: T1059.001 (PowerShell)
+**2. Gmail HIGH Alert Email**
 
-\- Telemetry: Sysmon Event ID 1
+<img width="558" height="902" alt="Capture d&#39;écran 2026-12-17 151553" src="https://github.com/user-attachments/assets/bd8b10e7-c2b4-4acd-88f5-74c3288fb315" />
 
+**3. Logs**
 
-
-\## Steps
-
-1\. Run suspicious PowerShell test command in lab, e.g.:
-
-&#x20;  `powershell.exe -NoProfile -Command "Invoke-WebRequest -Uri 'http://example.com' -UseBasicParsing"`
-
-2\. Run Mini-SIEM immediately.
-
-
-
-\## Detection
-
-\- PowerShell with Invoke-WebRequest = HIGH
-
-\- PowerShell with IEX/DownloadString/EncodedCommand = CRITICAL
-
-
-
-\## Evidence
-
-\- SOC ALERT popup screenshot
-
-\- SOC\_Debug.log showing: Email sent for HIGH alert
-
-\- Blurred Gmail alert screenshot
-
+- `SOC_Alerts.txt`: `[HIGH] Suspicious PowerShell activity: ... Invoke-WebRequest ...`
+- `SOC_Debug.log`: `Email sent for HIGH alert`
+- Tested on: 2026-12-17
