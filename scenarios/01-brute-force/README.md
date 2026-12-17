@@ -1,46 +1,17 @@
-\# Scenario 01 - Brute Force Login
+## Evidence
+
+**1. SOC ALERT [HIGH] Popup (Brute Force)**
+
+<img width="336" height="146" alt="Capture d&#39;écran 2026-12-17 152151" src="https://github.com/user-attachments/assets/ed48a40b-4407-4559-94e8-c6547e2c9aa2" />
 
 
+**2. Gmail HIGH Alert Email**
 
-\- MITRE ATT\&CK: T1110 (Brute Force)
-
-\- Attacker: Kali Linux / repeated failed logins
-
-\- Target: Windows lab account or lab service
+<img width="597" height="906" alt="Capture d&#39;écran 2026-12-17 152350" src="https://github.com/user-attachments/assets/e97e0d4f-52fa-4b6c-96e6-1c22e3066988" />
 
 
+**3. Logs**
 
-\## Steps
-
-1\. Trigger 5-10 failed authentication attempts within 5 minutes in the lab.
-
-2\. Run Mini-SIEM: `.\\MiniSIEM.ps1`
-
-3\. Observe popup, SOC\_Alerts.txt, dashboard, and email alert (HIGH/CRITICAL only).
-
-
-
-\## Telemetry
-
-\- Windows Security Event ID 4625 (failed logon)
-
-
-
-\## Detection
-
-\- 5-9 failures = HIGH
-
-\- 10+ failures = CRITICAL
-
-
-
-\## Evidence
-
-\- Screenshot of SOC ALERT popup
-
-\- SOC\_Alerts.txt entry
-
-\- Dashboard screenshot
-
-
-
+- `SOC_Alerts.txt`: `[HIGH] Possible brute force: 8 failed logins in last 5 min.`
+- `SOC_Debug.log`: `Email sent for HIGH alert`
+- Tested on: 2026-12-17 15:22:00
