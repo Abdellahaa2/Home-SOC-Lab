@@ -30,12 +30,13 @@ Simulate real web application attacks against a local vulnerable target, capture
    ```powershell
    python analyzer.py lab_access.log
    Invoke-Item .\report.html
+   ```
 
 ## Evidence
 
 1. WebLog Threat Analyzer Live Report (127.0.0.1 local lab traffic)
 
-<img width="1906" height="940" alt="Capture d&#39;écran 2026-12-17 154252" src="https://github.com/user-attachments/assets/f4f04bf8-92be-445f-89c7-f92d30e4da18" />
+<img width="1906" height="940" alt="Capture d'écran 2026-12-17 154252" src="https://github.com/user-attachments/assets/f4f04bf8-92be-445f-89c7-f92d30e4da18" />
 
 2. Related Project
 
