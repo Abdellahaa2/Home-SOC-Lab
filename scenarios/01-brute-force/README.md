@@ -14,4 +14,3 @@
 
 - `SOC_Alerts.txt`: `[HIGH] Possible brute force: 8 failed logins in last 5 min.`
 - `SOC_Debug.log`: `Email sent for HIGH alert`
-- Tested on: 2026-12-17 15:22:00
